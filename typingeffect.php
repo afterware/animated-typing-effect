@@ -1,8 +1,12 @@
 <?php
 /**
- * Plugin Name: Typing Effect
- * Version: 1.3.7
- * Plugin URI: http://93digital.co.uk/
+ * Plugin Name: Typing Effect (Afterware maintained)
+ * Version: 1.3.7.1
+ * Afterware Changes: Modified by Afterware on 2026-11-17.
+ * Update URI: https://updates.afterware.io/animated-typing-effect
+ * Requires at least: 6.8.3
+ * Requires PHP: 8.3.28
+ * Plugin URI: https://afterware.io/plugins/animated-typing-effect
  * Description: Animated typing effect plugin, allowing you to generate a shortcode that 'types' out words on your page or post. Based on Typed.js by Matt Boldt.
  * Author: 93digital
  * Author URI: https://93digital.co.uk/
@@ -109,10 +113,15 @@ class nine93Typed {
     );
     
     //Generate the javascript code
-    foreach( $atts as $key => $value ) {
-      if ( strpos( $key, 'string' ) !== 0 && ! in_array( $key, $allowed_settings ) ) {
-        // Attribute not recognised so skip adding it as a HTML attr.
+    foreach( (array) $atts as $key => $value ) {
+      $is_string = is_string( $key ) && preg_match( '/^string[0-9]+$/', $key );
+      if ( ! $is_string && ! in_array( $key, $allowed_settings, true ) ) {
+        // Accept only generated string names and documented settings.
         continue;
+      }
+      if ( $is_string ) {
+        // Typed.js treats strings as HTML, so apply WordPress's allowed post markup policy.
+        $value = wp_kses_post( $value );
       }
       $key = isset( $params[ $key ] ) ? $params[$key] : $key;
       $span .= " data-{$key}=\"" . esc_attr( $value ) . '"';

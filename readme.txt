@@ -1,9 +1,10 @@
 === Typing Effect ===
+Requires PHP: 8.3.28
 Contributors: 93digital
 Tags: animated typing effect, typewriter effect, typing effect plugin
-Requires at least: 3.5
-Tested up to: 6.3.2
-Stable tag: trunk
+Requires at least: 6.8.3
+Tested up to: 7.1.5
+Stable tag: 1.3.7.1
 License: GPL v3
 License URI: http://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -11,7 +12,9 @@ Create an animated typing effect that allows words to be 'typed out' on to a pos
 
 == Description ==
 
-**This plugin is no longer be supported from v1.3.6.**
+Afterware updated this readme on 2026-11-17. This is an independent Afterware-maintained fork. It is not endorsed by or affiliated with the original author.
+
+The original author no longer supports the upstream plugin. This is an independent Afterware-maintained edition.
 
 Typing Effect allows you to generate a shortcode that will 'type out' words on to a page or post, in a widget or directly in a theme or template file. The plugin is based on the Typed.js typing animation script by Matt Boldt.
 
